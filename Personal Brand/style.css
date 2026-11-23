@@ -1187,3 +1187,50 @@ a:hover .pil {
     color: var(--strong);
     text-underline-offset: 3px;
 }
+
+/* Breda projektkort som tar hela raden */
+.kort--bred {
+    grid-column: 1 / -1;
+}
+
+.kort--bred p {
+    max-width: 70ch;
+}
+
+/* Utfällbar lista "Det här lärde jag mig" */
+.utfall {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+}
+
+.utfall summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--strong);
+}
+
+.utfall summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.lardomar {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 70ch;
+    margin: 1rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--text-soft);
+}
+
+.lardomar strong {
+    color: var(--strong);
+}
+
+/* Fem kort i "Vad jag kan": på breda skärmar ligger alla på en rad */
+@media (min-width: 75rem) {
+    #tjanster .rutnat {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
