@@ -1,0 +1,5 @@
+# Alla sökmotorer och AI-sökmotorer får läsa hela sajten
+User-agent: *
+Allow: /
+
+Sitemap: https://jason-askar.com/sitemap.xml
