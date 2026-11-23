@@ -177,7 +177,7 @@ function visaLyckades() {
 // Visar tydligt att något gick fel, och ger en annan väg att nå mig
 function visaMisslyckades() {
     formStatus.className = "formstatus misslyckades";
-    formStatus.innerHTML = 'Meddelandet kunde inte skickas. Mejla mig i stället på <a href="mailto:kontakt@jason-askar.com">kontakt@jason-askar.com</a>.';
+    formStatus.innerHTML = 'Meddelandet kunde inte skickas. Mejla mig i stället på <a href="mailto:jason.askarr@gmail.com">jason.askarr@gmail.com</a>.';
 }
 
 // Kollar att de obligatoriska fälten är rätt ifyllda

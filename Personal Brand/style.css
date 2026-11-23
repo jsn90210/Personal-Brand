@@ -24,27 +24,28 @@
 }
 
 :root {
-    /* Varumärkets jordiga färger */
-    --chocolate: #411900;
-    --brown: #7F4B2A;
-    --clay: #9A4521;   /* terrakotta – värme och kreativitet */
-    --olive: #5A5528;  /* olivgrön – lugn och kompetens */
-    --sand: #D4B7A5;
-    --cream: #E9D9CF;
-    --paper: #F3EBE1;
+    /* Varumärkets färger */
+    --champagne: #F9F0D6;    /* bakgrund */
+    --gilded: #D4A569;       /* linjer och små detaljer, text bara på mörk bakgrund */
+    --bronze: #946E4B;       /* kursiva ord i stora rubriker och dekor */
+    --bronze-text: #836142;  /* samma brons, en aning mörkare så att liten text blir lätt att läsa */
+    --espresso: #523828;     /* namn, rubriker, knappar och mörka ytor */
+    --noir: #1F1611;         /* brödtext */
 
     /* Färgerna som sidan faktiskt använder.
        I mörkt läge byts bara de här ut. */
-    --bg: var(--paper);
-    --bg-alt: var(--cream);
-    --text: var(--chocolate);
-    --text-soft: var(--brown);
-    --accent: var(--clay);
-    --green: var(--olive);
-    --line: var(--sand);
-    --dark-bg: var(--chocolate);
-    --dark-text: var(--paper);
-    --dark-soft: var(--sand);
+    --bg: var(--champagne);
+    --bg-alt: #F4E8C9;
+    --text: var(--noir);
+    --strong: var(--espresso);
+    --text-soft: var(--bronze-text);
+    --accent: var(--bronze);
+    --green: var(--bronze-text);
+    --line: var(--gilded);
+    --dark-bg: var(--espresso);
+    --dark-text: var(--champagne);
+    --dark-soft: var(--gilded);
+    --fel: #F4B98C;          /* felmeddelanden på den mörka kontaktytan */
 
     /* Mått */
     --space: 1rem;
@@ -64,21 +65,22 @@
 
 /* Mörkt läge – slås på med knappen #tema */
 body.morkt {
-    --bg: #1E140E;
-    --bg-alt: #2B1E15;
-    --text: #F3EBE1;
-    --text-soft: #D4B7A5;
-    --accent: #E59A70;
-    --green: #C2BC86;
+    --bg: var(--noir);
+    --bg-alt: #2A1F18;
+    --text: var(--champagne);
+    --strong: var(--champagne);
+    --text-soft: #E3BC83;
+    --accent: var(--gilded);
+    --green: #E3BC83;
     --line: #4A3628;
-    --dark-bg: #120B07;
-    --dark-text: #F3EBE1;
-    --dark-soft: #D4B7A5;
+    --dark-bg: #150F0B;
+    --dark-text: var(--champagne);
+    --dark-soft: var(--gilded);
 }
 
 html {
     scroll-behavior: smooth;
-    background: var(--chocolate); /* samma färg som svepet, så inget blinkar när sidan laddar */
+    background: var(--espresso); /* samma färg som svepet, så inget blinkar när sidan laddar */
 }
 
 html.klar {
@@ -112,7 +114,7 @@ button:focus-visible {
 }
 
 ::selection {
-    background: var(--accent);
+    background: var(--strong);
     color: var(--bg);
 }
 
@@ -121,6 +123,7 @@ h1,
 h2,
 h3 {
     margin: 0;
+    color: var(--strong);
     font-family: var(--font-head);
     font-weight: 800;
     line-height: 1.02;
@@ -185,13 +188,13 @@ p {
 }
 
 .wipe__panel--clay {
-    background: var(--clay);
+    background: var(--bronze);
 }
 
 .wipe__panel--ink {
     display: grid;
     place-items: center;
-    background: var(--chocolate);
+    background: var(--espresso);
 }
 
 .wipe__label {
@@ -199,7 +202,7 @@ p {
     font-size: clamp(2rem, 7vw, 4.5rem);
     font-weight: 800;
     letter-spacing: -0.03em;
-    color: var(--paper);
+    color: var(--champagne);
 }
 
 /* Panelerna åker upp och ut */
@@ -282,9 +285,9 @@ p {
 /* Menyknappen (bara mobil) */
 .menyknapp {
     padding: 0.55rem 1.1rem;
-    border: 1.5px solid var(--text);
+    border: 1.5px solid var(--strong);
     border-radius: 999px;
-    background: var(--text);
+    background: var(--strong);
     color: var(--bg);
     font: inherit;
     font-size: 0.95rem;
@@ -388,9 +391,9 @@ section:focus {
     align-items: center;
     gap: 0.6rem;
     padding: 0.95rem 1.6rem;
-    border: 1.5px solid var(--text);
+    border: 1.5px solid var(--strong);
     border-radius: 999px;
-    background: var(--text);
+    background: var(--strong);
     color: var(--bg);
     font-weight: 600;
     text-decoration: none;
@@ -398,14 +401,14 @@ section:focus {
 }
 
 .knapp:hover {
-    border-color: var(--accent);
-    background: var(--accent);
+    border-color: var(--text);
+    background: var(--text);
     color: var(--bg);
 }
 
 .knapp--ljus {
     background: transparent;
-    color: var(--text);
+    color: var(--strong);
 }
 
 .pil {
@@ -575,7 +578,7 @@ a:hover .pil {
     font-family: var(--font-accent);
     font-style: italic;
     font-size: 1.1rem;
-    color: var(--accent);
+    color: var(--text-soft);
 }
 
 .kort h3 {
@@ -645,13 +648,13 @@ a:hover .pil {
 }
 
 .status--klar {
-    background: var(--green);
+    background: var(--strong);
     color: var(--bg);
 }
 
 .status--pagar {
-    background: var(--accent);
-    color: var(--bg);
+    background: var(--gilded);
+    color: var(--noir);
 }
 
 .status--kommer {
@@ -714,6 +717,12 @@ a:hover .pil {
 
 .kontakt .etikett {
     color: var(--dark-soft);
+}
+
+/* Rubrikerna på den mörka ytan ska vara ljusa */
+.kontakt h2,
+.kontakt h3 {
+    color: var(--dark-text);
 }
 
 .kontakt em {
@@ -790,13 +799,13 @@ a:hover .pil {
 
 /* Fältet markeras när det är fel ifyllt */
 .falt [aria-invalid="true"] {
-    border-color: #F0A07A;
+    border-color: var(--fel);
     border-width: 2px;
 }
 
 /* Stjärnan som visar att ett fält måste fyllas i */
 .stjarna {
-    color: #F0A07A;
+    color: var(--fel);
     font-weight: 700;
 }
 
@@ -812,7 +821,7 @@ a:hover .pil {
     margin: 0;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #F0A07A;
+    color: var(--fel);
 }
 
 .falt [aria-invalid="true"] + .faltfel {
@@ -837,7 +846,7 @@ a:hover .pil {
 }
 
 .formstatus.misslyckades {
-    border: 2px solid #F0A07A;
+    border: 2px solid var(--fel);
 }
 
 .formstatus a {
@@ -1119,4 +1128,62 @@ a:hover .pil {
     .rullband__spar {
         animation: none;
     }
+}
+
+
+/* Citat från ett företag (Om mig) */
+.citat {
+    margin: 2rem 0 0;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--gilded);
+    background: var(--bg-alt);
+    border-radius: 0 12px 12px 0;
+}
+
+.citat blockquote {
+    margin: 0;
+}
+
+.citat p {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.45;
+    color: var(--strong);
+}
+
+.citat figcaption {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+}
+
+/* Skolprojekt och kursuppgifter under det stora projektet */
+.projekt__fler {
+    margin-top: var(--gutter);
+}
+
+.projekt__fler .kort__nr {
+    margin-bottom: 1.5rem;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.projekt__fler .taggar {
+    margin-top: 1.25rem;
+}
+
+.textlank {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--strong);
+    text-underline-offset: 3px;
 }
