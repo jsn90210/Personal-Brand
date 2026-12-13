@@ -1234,3 +1234,27 @@ a:hover .pil {
         grid-template-columns: repeat(5, 1fr);
     }
 }
+
+/* Certifikat under kurserna i Utbildning */
+.certifikat {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.certifikat .kort__nr {
+    margin-bottom: 1.5rem;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.certifikat .kort p {
+    margin-bottom: 0.75rem;
+}
+
+.certifikat__datum {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
